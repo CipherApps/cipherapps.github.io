@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CipherApps - Privacy-First Mobile Applications</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
 </head>
 <body>
+    <div class="aurora" aria-hidden="true"><span></span><span></span></div>
     <header>
         <div class="header-content">
             <a href="#" class="logo">
@@ -22,6 +24,7 @@
             <nav>
                 <a href="#features">Features</a>
                 <a href="#apps">Apps</a>
+                <a href="#screens">Screens</a>
                 <a href="#values">Values</a>
                 <a href="https://github.com/CipherApps" class="github-btn">GitHub ↗</a>
                 <a href="https://codeberg.org/CipherApps" class="github-btn">Codeberg ↗</a>
@@ -125,6 +128,54 @@
             </div>
         </section>
 
+        <section class="shots" id="screens">
+            <h2 class="section-title">See inside</h2>
+            <div class="shots-tabs" role="tablist" aria-label="Choose app">
+                <button class="shots-tab is-active" role="tab" aria-selected="true" aria-controls="shots-notes" id="tab-notes" data-target="shots-notes">CipherNotes</button>
+                <button class="shots-tab" role="tab" aria-selected="false" aria-controls="shots-pass" id="tab-pass" data-target="shots-pass">CipherPass</button>
+            </div>
+            <div class="shots-panel" id="shots-notes" role="tabpanel" aria-labelledby="tab-notes">
+                <div class="shots-row">
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/notes-all.webp" width="420" height="868" loading="lazy" alt="CipherNotes: All notes"></div>
+                        <figcaption>All notes</figcaption>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/notes-create.webp" width="420" height="868" loading="lazy" alt="CipherNotes: New note or checklist"></div>
+                        <figcaption>New note or checklist</figcaption>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/notes-checklist.webp" width="420" height="868" loading="lazy" alt="CipherNotes: Checklist"></div>
+                        <figcaption>Checklist</figcaption>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/notes-settings.webp" width="420" height="868" loading="lazy" alt="CipherNotes: Settings"></div>
+                        <figcaption>Settings</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="shots-panel" id="shots-pass" role="tabpanel" aria-labelledby="tab-pass" hidden>
+                <div class="shots-row">
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/pass-vault.webp" width="420" height="868" loading="lazy" alt="CipherPass: Vault"></div>
+                        <figcaption>Vault</figcaption>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/pass-report.webp" width="420" height="868" loading="lazy" alt="CipherPass: Security report"></div>
+                        <figcaption>Security report</figcaption>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/pass-generator.webp" width="420" height="868" loading="lazy" alt="CipherPass: Password generator"></div>
+                        <figcaption>Password generator</figcaption>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-frame"><img src="img/pass-settings.webp" width="420" height="868" loading="lazy" alt="CipherPass: Settings"></div>
+                        <figcaption>Settings</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
         <section class="values" id="values">
             <h2 class="section-title">Our Philosophy</h2>
             <div class="values-grid">
@@ -172,6 +223,31 @@
 
     <script>
         lucide.createIcons();
+
+        document.querySelectorAll('.shots-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.shots-tab').forEach(t => {
+                    const on = t === tab;
+                    t.classList.toggle('is-active', on);
+                    t.setAttribute('aria-selected', on);
+                });
+                document.querySelectorAll('.shots-panel').forEach(panel => {
+                    panel.hidden = panel.id !== tab.dataset.target;
+                });
+            });
+        });
+
+        document.querySelectorAll('.feature-card, .value-card, .app-card, .izzy-banner').forEach(card => {
+            card.addEventListener('pointermove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--mx', '-400px');
+                card.style.setProperty('--my', '-400px');
+            });
+        });
     </script>
 </body>
 </html>

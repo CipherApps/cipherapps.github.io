@@ -877,3 +877,39 @@ footer {
     .shots-panel:not([hidden]) { animation: none; }
     .phone-frame { transition: none; }
 }
+
+.logo { flex-shrink: 0; }
+.logo-text, .logo-sub, nav a { white-space: nowrap; }
+
+@media (max-width: 1000px) {
+    header .github-btn { display: none; }
+}
+
+@media (max-width: 640px) {
+    header { padding: 10px 12px; }
+
+    .header-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px 10px;
+        border-radius: 24px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        font-size: 12px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    nav a { font-size: 12px; }
+    nav a::after { bottom: -3px; }
+}
+
+@media (max-width: 360px) {
+    nav { gap: 12px; }
+    nav a { font-size: 11px; }
+}
